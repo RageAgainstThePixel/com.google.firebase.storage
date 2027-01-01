@@ -109,6 +109,29 @@ Support
 
 Release Notes
 -------------
+### 14.3.0
+-   Changes
+    - General: Update to Firebase C++ SDK version 14.3.0.
+    - General (Android): Update to Firebase Android BoM version 35.3.0.
+    - General (iOS): Update to Firebase CocoaPods version 13.3.0.
+    - General: The Firebase config files (`google-services.json` and
+      `GoogleService-Info.plist`) are now processed directly by the Unity
+      Editor. Python is no longer required, and
+      `generate_xml_from_google_services_json.py` / `.exe` are no longer
+      included in the packages.
+    - Firestore (Android): When using Android Gradle Plugin versions older
+      than 8.1 (including 7.4, the default for Unity 2022.3), exclude
+      `com.google.errorprone:error_prone_annotations` and
+      `com.google.j2objc:j2objc-annotations` from the generated Gradle project,
+      to prevent R8 from crashing when minifying debug builds. Add
+      `FirebaseExcludeErrorProneAnnotations` in a comment in your base Gradle
+      template to opt out.
+    - Messaging (Android): Removed `android:label` and `android:icon` from the
+      generated `AndroidManifest.xml` template to avoid
+      `:unityLibrary:verifyReleaseResources` failures when building exported
+      Android Gradle projects
+      ([#1590](https://github.com/firebase/firebase-unity-sdk/issues/1590)).
+
 ### 14.2.0
 -   Changes
     - General: Update to Firebase C++ SDK version 14.2.0.
